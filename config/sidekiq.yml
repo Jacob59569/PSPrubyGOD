@@ -1,0 +1,6 @@
+:concurrency: <%= ENV.fetch("SIDEKIQ_CONCURRENCY", 10) %>
+# Строгий порядок: опрос платежей всегда раньше вебхуков, вебхуки раньше сверки.
+:queues:
+  - critical
+  - webhooks
+  - low

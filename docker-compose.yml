@@ -1,0 +1,31 @@
+# Только для локальной разработки.
+x-app: &app
+  build: .
+  environment: &env
+    PGHOST: postgres
+    PGPASSWORD: postgres
+    REDIS_URL: redis://redis:6379/0
+    PUBLIC_BASE_URL: http://web:3000
+    SANDBOX_URL: http://sandbox:4001
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_started }
+
+services:
+  postgres:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: postgres }
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "postgres"], interval: 2s, retries: 30 }
+  redis:
+    image: redis:7
+  web:
+    <<: *app
+    command: sh -c "bin/rails db:prepare && bundle exec puma -C config/puma.rb"
+    ports: ["127.0.0.1:3000:3000"]
+  sidekiq:
+    <<: *app
+    command: bundle exec sidekiq -C config/sidekiq.yml
+    depends_on: [web, redis]
+  sandbox:
+    build: .
+    command: bundle exec puma sandbox/providers.ru -b tcp://0.0.0.0:4001

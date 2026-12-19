@@ -1,0 +1,8 @@
+enqueue_due_work:
+  cron: "* * * * *"
+  class: "EnqueueDueWorkJob"
+  queue: critical
+reconciliation:
+  cron: "0 3 * * * UTC"
+  class: "ReconciliationJob"
+  queue: low
