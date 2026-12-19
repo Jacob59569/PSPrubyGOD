@@ -1,5 +1,6 @@
 # Демо-данные для локальной разработки: мерчант, три аккаунта песочницы и маршруты.
-raise "Seeds предназначены только для разработки" if Rails.env.production?
+# db:prepare запускает seeds при создании любой БД, поэтому в test и production выходим.
+return unless Rails.env.development?
 
 sandbox = ENV.fetch("SANDBOX_URL", "http://localhost:4001")
 

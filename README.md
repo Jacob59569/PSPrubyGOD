@@ -9,7 +9,7 @@
 
 ## Запуск
 
-Нужны Ruby 3.2 и PostgreSQL. Параметры БД берутся из `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`.
+Нужны Ruby 3.2 и PostgreSQL. Параметры БД: `PGHOST`, `PGPORT`, `PGUSER` (по умолчанию системный пользователь), `PGPASSWORD`.
 
 ```bash
 bundle install
